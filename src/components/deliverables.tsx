@@ -77,7 +77,7 @@ function HistoryDialog({ item, close }: { item: Deliverable; close: () => void }
     <p className="modal-description">{item.title}</p>
     <ol className="history-list">
       <HistoryEntry details={item} label="Current version" />
-      {item.history.map((revision, index) => <HistoryEntry key={index} details={revision} label={"Replaced " + new Date(revision.changedAt).toLocaleString()} />)}
+      {item.history.map((revision, index) => <HistoryEntry key={index} details={revision} label={"Replaced " + new Date(revision.changedAt).toLocaleString("en-IN")} />)}
     </ol>
     {!item.history.length && <p className="muted">Previous versions will appear when you edit this deliverable.</p>}
   </Modal>;

@@ -1,7 +1,7 @@
 import { demoWorkspace } from "./demo";
 import type { Workspace } from "./types";
 
-const channelName = "folio-workspace";
+const channelName = "folio-inr-workspace";
 const workspaceKey = "current";
 let connection: Promise<IDBDatabase> | undefined;
 
@@ -14,7 +14,8 @@ function request<T>(operation: IDBRequest<T>) {
 
 function database() {
   connection ??= new Promise<IDBDatabase>((resolve, reject) => {
-    const open = indexedDB.open("folio", 1);
+    // Keep the INR workspace separate from any USD records saved by earlier builds.
+    const open = indexedDB.open("folio-inr", 1);
     open.onupgradeneeded = () => {
       open.result.createObjectStore("workspace");
       open.result.createObjectStore("files");

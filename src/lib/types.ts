@@ -3,7 +3,7 @@ export const taskStatuses = ["To Do", "In Progress", "Completed"] as const;
 export const deliverableStatuses = ["Pending", "Submitted", "Approved", "Revision Required"] as const;
 export const priorities = ["Low", "Medium", "High"] as const;
 export const paymentTypes = ["Advance", "Installment", "Final"] as const;
-export const paymentMethods = ["Bank transfer", "Cash", "Card", "Other"] as const;
+export const paymentMethods = ["UPI", "Bank transfer", "Cash", "Card", "Other"] as const;
 
 export type ProjectStatus = (typeof projectStatuses)[number];
 export type TaskStatus = (typeof taskStatuses)[number];

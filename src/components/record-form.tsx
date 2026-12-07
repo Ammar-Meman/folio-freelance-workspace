@@ -36,7 +36,7 @@ function ProjectSelect({ projects, value }: { projects: Project[]; value?: strin
   </Select>;
 }
 
-function Dollars({ label, value, name, min = "0" }: { label: string; value?: number; name: string; min?: string }) {
+function Rupees({ label, value, name, min = "0" }: { label: string; value?: number; name: string; min?: string }) {
   return <Input label={label} name={name} type="number" inputMode="decimal" step="0.01" min={min}
     max="999999999" placeholder="0.00" defaultValue={value === undefined ? undefined : (value / 100).toFixed(2)} required />;
 }
@@ -133,8 +133,8 @@ function Fields({ editor, workspace }: { editor: Editor; workspace: Workspace })
         </div>
         <div className="field-row"><Input label="Start date" name="start" type="date" required defaultValue={record?.start ?? dayKey()} />
           <Input label="Deadline" name="deadline" type="date" required defaultValue={record?.deadline} /></div>
-        <div className="field-row"><Dollars label="Budget (USD)" name="budget" value={record?.budget} />
-          <Dollars label="Agreed amount (USD)" name="agreed" value={record?.agreed} /></div>
+        <div className="field-row"><Rupees label="Budget (₹)" name="budget" value={record?.budget} />
+          <Rupees label="Agreed amount (₹)" name="agreed" value={record?.agreed} /></div>
         <Input label="Manual progress (%)" name="progress" type="number" min="0" max="100" step="1" placeholder="Automatic from completed tasks" defaultValue={record?.progress ?? undefined} />
       </>;
     }
@@ -171,7 +171,7 @@ function Fields({ editor, workspace }: { editor: Editor; workspace: Workspace })
       const record = editor.record;
       return <>
         <ProjectSelect projects={workspace.projects} value={record?.projectId || editor.projectId} />
-        <div className="field-row"><Dollars label="Amount (USD)" name="amount" value={record?.amount} min="0.01" />
+        <div className="field-row"><Rupees label="Amount (₹)" name="amount" value={record?.amount} min="0.01" />
           <Input label="Date received" name="date" type="date" required defaultValue={record?.date || dayKey()} /></div>
         <div className="field-row">
           <Select label="Payment type" name="type" value={record?.type || "Advance"}><Options values={paymentTypes} /></Select>

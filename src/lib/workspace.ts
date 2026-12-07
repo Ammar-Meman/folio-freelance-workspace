@@ -8,7 +8,7 @@ export const emptyWorkspace: Workspace = {
   payments: [],
 };
 
-// Keep dates as local calendar days, and money as integer cents.
+// Keep dates as local calendar days and money as integer paise.
 export function dayKey(date = new Date()) {
   return [
     date.getFullYear(),
@@ -25,22 +25,23 @@ export function relativeDay(offset: number) {
 
 export function shortDate(value: string) {
   if (!value) return "—";
-  return new Intl.DateTimeFormat("en-US", {
+  return new Intl.DateTimeFormat("en-IN", {
     month: "short", day: "numeric", timeZone: "UTC",
   }).format(new Date(value + "T12:00:00Z"));
 }
 
 export function longDate(value: string) {
   if (!value) return "—";
-  return new Intl.DateTimeFormat("en-US", {
+  return new Intl.DateTimeFormat("en-IN", {
     month: "short", day: "numeric", year: "numeric", timeZone: "UTC",
   }).format(new Date(value + "T12:00:00Z"));
 }
 
-export function money(cents: number) {
-  return new Intl.NumberFormat("en-US", {
-    style: "currency", currency: "USD", maximumFractionDigits: cents % 100 === 0 ? 0 : 2,
-  }).format(cents / 100);
+export function money(paise: number) {
+  const digits = paise % 100 === 0 ? 0 : 2;
+  return new Intl.NumberFormat("en-IN", {
+    style: "currency", currency: "INR", minimumFractionDigits: digits, maximumFractionDigits: digits,
+  }).format(paise / 100);
 }
 
 export function sumPayments(payments: Payment[]) {

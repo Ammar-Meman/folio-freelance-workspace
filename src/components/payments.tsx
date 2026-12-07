@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { CalendarDays, CircleDollarSign, Pencil, Receipt, Wallet } from "lucide-react";
+import { CalendarDays, IndianRupee, Pencil, Receipt, Wallet } from "lucide-react";
 import { routeTo } from "@/lib/navigation";
 import type { Editor, Payment, Project, Workspace } from "@/lib/types";
 import { longDate, money, orderedPayments, projectBalance, sumPayments } from "@/lib/workspace";
@@ -54,7 +54,7 @@ export function Payments({ workspace, onEdit, projectId }: { workspace: Workspac
     <div className="metrics metrics-three">
       <Metric label="Agreed amounts" value={money(visibleProjects.reduce((total, project) => total + project.agreed, 0))} detail="Across selected projects" icon={CalendarDays} tone="purple" />
       <Metric label="Total received" value={money(sumPayments(payments))} detail="Manually recorded payments" icon={Wallet} tone="green" />
-      <Metric label="Outstanding" value={money(outstanding)} detail="Remaining agreed amounts" icon={CircleDollarSign} tone="amber" />
+      <Metric label="Outstanding" value={money(outstanding)} detail="Remaining agreed amounts" icon={IndianRupee} tone="amber" />
     </div>
     {!projectId && <section className="panel table-panel"><PanelHeading title="Project balances" /><Balances projects={visibleProjects} workspace={workspace} /></section>}
     <section className="panel table-panel"><PanelHeading title="Payment history" action={projectId ? add : undefined} /><PaymentTable workspace={workspace} payments={payments} onEdit={onEdit} /></section>

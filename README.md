@@ -30,7 +30,7 @@ npm run build
 
 The build writes a static site to `out/`. Serve that folder over HTTP from the root of a static host. The application has no API routes or backend database.
 
-Records and file attachments are saved in IndexedDB for this browser and site address. Use the same browser profile and address for repeat visits. Payment amounts are recorded manually in USD, and each deliverable revision can store one file up to 15 MB and one link.
+Records and file attachments are saved in IndexedDB for this browser and site address. Use the same browser profile and address for repeat visits. Payments are recorded manually in Indian rupees (INR), with UPI available as a payment method. This version opens a separate INR workspace. Earlier USD records are still stored under the original workspace in the same browser. Each deliverable revision can store one file up to 15 MB and one link.
 
 ## Where the code lives
 

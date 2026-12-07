@@ -1,4 +1,4 @@
-import { CalendarDays, CheckCircle2, Clock3, Flag, FolderKanban, Wallet, CircleDollarSign } from "lucide-react";
+import { CalendarDays, CheckCircle2, Clock3, Flag, FolderKanban, IndianRupee, Wallet } from "lucide-react";
 import { routeTo } from "@/lib/navigation";
 import type { Editor, Workspace } from "@/lib/types";
 import { byDeadline, dayKey, isActive, money, projectBalance, relativeDay, sumPayments } from "@/lib/workspace";
@@ -30,7 +30,7 @@ function Upcoming({ workspace }: { workspace: Workspace }) {
         <a href={routeTo("projects", item.projectId)} className="deadline-row">
           <IconTile icon={item.milestone ? Flag : item.id === item.projectId ? CalendarDays : Clock3} tone={item.milestone ? "purple" : item.id === item.projectId ? "amber" : "blue"} />
           <span className="deadline-name"><strong>{item.title}</strong><small>{item.subtitle}</small></span>
-          <span className="deadline-date"><small>{new Intl.DateTimeFormat("en-US", { month: "short", timeZone: "UTC" }).format(date)}</small><strong>{date.getUTCDate()}</strong></span>
+          <span className="deadline-date"><small>{new Intl.DateTimeFormat("en-IN", { month: "short", timeZone: "UTC" }).format(date)}</small><strong>{date.getUTCDate()}</strong></span>
         </a>
       </li>;
     })}</ul> : <Empty title="Your calendar is clear" detail="Upcoming project and task deadlines appear here." icon={CalendarDays} />}
@@ -46,7 +46,7 @@ export function Overview({ workspace, onEdit }: { workspace: Workspace; onEdit: 
   const weekEnd = relativeDay(7);
   const thisWeek = workspace.tasks.filter(task => task.status !== "Completed" && task.deadline >= today && task.deadline <= weekEnd
     && workspace.projects.some(project => project.id === task.projectId && isActive(project))).length;
-  const date = new Intl.DateTimeFormat("en-US", { weekday: "long", month: "long", day: "numeric" }).format(new Date());
+  const date = new Intl.DateTimeFormat("en-IN", { weekday: "long", month: "long", day: "numeric" }).format(new Date());
 
   return <>
     <PageHeading title="Overview" description="Here’s what’s happening across your freelance work."
@@ -64,7 +64,7 @@ export function Overview({ workspace, onEdit }: { workspace: Workspace; onEdit: 
       <Metric label="Active projects" value={active} detail="Planning, in progress, or on hold" icon={FolderKanban} tone="purple" />
       <Metric label="Completed projects" value={completed} detail={"Of " + workspace.projects.length + " total projects"} icon={CheckCircle2} tone="green" />
       <Metric label="Total earnings" value={money(sumPayments(workspace.payments))} detail="Payments received to date" icon={Wallet} tone="blue" />
-      <Metric label="Outstanding" value={money(outstanding)} detail={"Across " + unpaid + (unpaid === 1 ? " project" : " projects")} icon={CircleDollarSign} tone="amber" />
+      <Metric label="Outstanding" value={money(outstanding)} detail={"Across " + unpaid + (unpaid === 1 ? " project" : " projects")} icon={IndianRupee} tone="amber" />
     </div>
     <div className="dashboard-grid"><StatusChart projects={workspace.projects} /><Upcoming workspace={workspace} /></div>
     <section className="panel table-panel">

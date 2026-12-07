@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Banknote, CircleDollarSign, Download, FolderKanban } from "lucide-react";
+import { Banknote, Download, FolderKanban, IndianRupee } from "lucide-react";
 import { projectStatuses, type Workspace } from "@/lib/types";
 import { money, projectBalance, projectProgress, sumPayments } from "@/lib/workspace";
 import { Balances } from "./payments";
@@ -26,7 +26,7 @@ export function Reports({ workspace }: { workspace: Workspace }) {
 
   function exportReport() {
     const rows = [
-      ["Project", "Client", "Status", "Start date", "Deadline", "Progress (%)", "Budget (USD)", "Agreed (USD)", "Received in range (USD)", "Outstanding (USD)"],
+      ["Project", "Client", "Status", "Start date", "Deadline", "Progress (%)", "Budget (INR)", "Agreed (INR)", "Received in range (INR)", "Outstanding (INR)"],
       ...projects.map(project => {
         const client = workspace.clients.find(item => item.id === project.clientId);
         return [
@@ -66,7 +66,7 @@ export function Reports({ workspace }: { workspace: Workspace }) {
     <div className="metrics metrics-three">
       <Metric label="Projects" value={projects.length} detail="Matching this report" icon={FolderKanban} tone="purple" />
       <Metric label="Received" value={money(sumPayments(payments))} detail="Payments in this date range" icon={Banknote} tone="green" />
-      <Metric label="Outstanding" value={money(outstanding)} detail="Current balance on matching projects" icon={CircleDollarSign} tone="amber" />
+      <Metric label="Outstanding" value={money(outstanding)} detail="Current balance on matching projects" icon={IndianRupee} tone="amber" />
     </div>
     <div className="report-grid">
       <StatusChart projects={projects} />
