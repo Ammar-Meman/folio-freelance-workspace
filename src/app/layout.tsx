@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import "@fontsource-variable/dm-sans";
 import "./globals.css";
+import "./workspace.css";
+import "./responsive.css";
 
 export const metadata: Metadata = {
   title: "Folio — Freelance Workspace",

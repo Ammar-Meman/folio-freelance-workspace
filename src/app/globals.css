@@ -1,6 +1,3 @@
-@import "./workspace.css";
-@import "./responsive.css";
-
 :root {
   color-scheme: light;
   --canvas: #f8f8fc;
