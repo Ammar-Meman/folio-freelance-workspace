@@ -2,7 +2,7 @@ import {
   BarChart3, ChevronRight, CircleHelp, ClipboardList, Files, FolderKanban,
   LayoutDashboard, Menu, Search, UsersRound, Wallet, X,
 } from "lucide-react";
-import { useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { routeTo } from "@/lib/navigation";
 import type { Route } from "@/lib/types";
 
@@ -24,8 +24,23 @@ export function Shell({ route, detail, onSearch, onHelp, children }: {
   children: ReactNode;
 }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuToggle = useRef<HTMLButtonElement>(null);
+  const menuClose = useRef<HTMLButtonElement>(null);
   const current = navigation.find(item => item.page === route.page);
   const CurrentIcon = current?.icon ?? LayoutDashboard;
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    menuClose.current?.focus();
+    function closeOnEscape(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        menuToggle.current?.focus();
+      }
+    }
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [menuOpen]);
 
   function navLinks(items: typeof navigation[number][]) {
     return items.map(({ page, label, icon: Icon }) => <a key={page} href={routeTo(page)}
@@ -47,7 +62,7 @@ export function Shell({ route, detail, onSearch, onHelp, children }: {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/folio.svg" alt="" width={36} height={36} /><span>folio<span className="brand-period">.</span></span>
       </a>
-      <button className="icon-button mobile-close" aria-label="Close navigation" onClick={() => setMenuOpen(false)}><X size={20} /></button>
+      <button ref={menuClose} className="icon-button mobile-close" aria-label="Close navigation" onClick={() => { setMenuOpen(false); menuToggle.current?.focus(); }}><X size={20} /></button>
       <nav aria-label="Workspace">
         <p className="nav-label">Workspace</p>
         {navLinks(navigation.slice(0, 5))}
@@ -55,7 +70,7 @@ export function Shell({ route, detail, onSearch, onHelp, children }: {
         {navLinks(navigation.slice(5))}
       </nav>
       <div className="sidebar-bottom">
-        <button className="nav-item help-link" onClick={onHelp}><CircleHelp size={19} strokeWidth={1.8} aria-hidden="true" />Workspace help</button>
+        <button className="nav-item help-link" onClick={() => { setMenuOpen(false); onHelp(); }}><CircleHelp size={19} strokeWidth={1.8} aria-hidden="true" />Workspace help</button>
         <div className="sidebar-profile">
           <span className="profile-avatar" aria-hidden="true">F</span>
           <div><strong>My Folio</strong><span>Personal workspace</span></div>
@@ -64,7 +79,7 @@ export function Shell({ route, detail, onSearch, onHelp, children }: {
     </aside>
     <div className="shell-main">
       <header className="topbar">
-        <button className="icon-button menu-toggle" aria-label="Open navigation" aria-expanded={menuOpen} aria-controls="sidebar" onClick={() => setMenuOpen(true)}><Menu size={22} /></button>
+        <button ref={menuToggle} className="icon-button menu-toggle" aria-label="Open navigation" aria-expanded={menuOpen} aria-controls="sidebar" onClick={() => setMenuOpen(true)}><Menu size={22} /></button>
         <div className="breadcrumb"><CurrentIcon size={17} aria-hidden="true" />
           {detail ? <><a href={routeTo(route.page)}>{current?.label}</a><ChevronRight size={14} aria-hidden="true" /><strong>{detail}</strong></> : <strong>{current?.label}</strong>}
         </div>

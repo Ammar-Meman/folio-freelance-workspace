@@ -1,4 +1,4 @@
-import { ArrowDownRight, ArrowUpRight, FolderOpen, Plus, Search, X, type LucideIcon } from "lucide-react";
+import { FolderOpen, Plus, Search, X, type LucideIcon } from "lucide-react";
 import { useEffect, useId, useRef, type ButtonHTMLAttributes, type ReactNode } from "react";
 import { initials } from "@/lib/workspace";
 
@@ -108,6 +108,3 @@ export function Modal({ title, children, onClose, wide = false }: { title: strin
   </dialog>;
 }
 
-export function PaymentDirection({ outstanding = false }: { outstanding?: boolean }) {
-  return outstanding ? <ArrowUpRight size={15} aria-hidden="true" /> : <ArrowDownRight size={15} aria-hidden="true" />;
-}
