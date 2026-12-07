@@ -58,9 +58,9 @@ export function Empty({ title, detail, icon: Icon = FolderOpen }: { title: strin
   return <div className="empty"><IconTile icon={Icon} tone="neutral" /><strong>{title}</strong>{detail && <p>{detail}</p>}</div>;
 }
 
-export function SearchField({ label, value, onChange }: { label: string; value: string; onChange: (value: string) => void }) {
+export function SearchField({ label, value, onChange, focus }: { label: string; value: string; onChange: (value: string) => void; focus?: boolean }) {
   return <label className="search-field"><Search size={17} aria-hidden="true" />
-    <input type="search" aria-label={label} placeholder={label} value={value} onChange={event => onChange(event.target.value)} />
+    <input type="search" data-initial-focus={focus || undefined} aria-label={label} placeholder={label} value={value} onChange={event => onChange(event.target.value)} />
   </label>;
 }
 
@@ -92,6 +92,7 @@ export function Modal({ title, children, onClose, wide = false }: { title: strin
   useEffect(() => {
     const element = dialog.current;
     element?.showModal();
+    element?.querySelector<HTMLElement>("[data-initial-focus]")?.focus();
     return () => { element?.close(); };
   }, []);
 

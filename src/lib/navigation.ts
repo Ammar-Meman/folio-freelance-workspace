@@ -10,12 +10,12 @@ function subscribe(onChange: () => void) {
 
 export function useRoute(): Route {
   const hash = useSyncExternalStore(subscribe, () => window.location.hash, () => "");
-  const [page, id] = hash.replace(/^#\/?/, "").split("/");
-  if (page === "clients" || page === "projects") return { page, id };
+  const [page, id, view] = hash.replace(/^#\/?/, "").split("/");
+  if (page === "clients" || page === "projects") return { page, id, view };
   return { page: pages.find(item => item === page) ?? "overview" };
 }
 
-export function routeTo(page: Route["page"], id?: string) {
+export function routeTo(page: Route["page"], id?: string, view?: string) {
   if (page === "overview") return "#/";
-  return "#/" + page + (id ? "/" + id : "");
+  return "#/" + page + (id ? "/" + id : "") + (view ? "/" + view : "");
 }

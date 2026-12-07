@@ -61,11 +61,12 @@ function ProjectCard({ project, workspace }: { project: Project; workspace: Work
 
 const sections = ["Overview", "Tasks", "Deliverables", "Payments"] as const;
 
-export function ProjectWorkspace({ workspace, project, onEdit, onStatus }: Props & {
+export function ProjectWorkspace({ workspace, project, onEdit, onStatus, initialView }: Props & {
   project: Project;
+  initialView?: string;
   onStatus: (taskId: string, status: Task["status"]) => Promise<void>;
 }) {
-  const [section, setSection] = useState<(typeof sections)[number]>("Overview");
+  const [section, setSection] = useState<(typeof sections)[number]>(sections.find(item => item.toLowerCase() === initialView) ?? "Overview");
   const client = workspace.clients.find(client => client.id === project.clientId);
   const tasks = workspace.tasks.filter(task => task.projectId === project.id);
   const milestones = tasks.filter(task => task.milestone);

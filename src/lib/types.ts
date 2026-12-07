@@ -87,6 +87,7 @@ export type Workspace = {
 export type Route = {
   page: "overview" | "clients" | "projects" | "tasks" | "deliverables" | "payments" | "reports";
   id?: string;
+  view?: string;
 };
 
 export type Editor =
