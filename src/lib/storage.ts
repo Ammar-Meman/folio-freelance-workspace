@@ -37,7 +37,7 @@ function database() {
 
 type FileChanges = {
   add?: { id: string; file: File };
-  remove?: string[];
+  remove?: (workspace: Workspace) => string[];
 };
 
 export async function updateWorkspace(
@@ -57,10 +57,11 @@ export async function updateWorkspace(
     read.onsuccess = () => {
       try {
         const current: Workspace | undefined = read.result;
-        result = update(current ?? demoWorkspace());
+        const workspace = current ?? demoWorkspace();
+        result = update(workspace);
         if (result !== current) records.put(result, workspaceKey);
         if (files?.add) attachments.put(files.add.file, files.add.id);
-        for (const id of files?.remove ?? []) attachments.delete(id);
+        for (const id of files?.remove?.(workspace) ?? []) attachments.delete(id);
       } catch (error) {
         updateError = error;
         transaction.abort();
