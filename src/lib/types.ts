@@ -92,6 +92,6 @@ export type Route = {
 export type Editor =
   | { type: "client"; record?: Client }
   | { type: "project"; record?: Project; clientId?: string }
-  | { type: "task"; record?: Task; projectId?: string }
+  | { type: "task"; record?: Task; projectId?: string; defaultStatus?: TaskStatus }
   | { type: "deliverable"; record?: Deliverable; projectId?: string }
   | { type: "payment"; record?: Payment; projectId?: string };
