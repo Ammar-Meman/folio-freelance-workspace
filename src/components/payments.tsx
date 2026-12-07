@@ -8,7 +8,7 @@ import { AddButton, Empty, Filter, IconTile, Metric, PageHeading, PanelHeading }
 export function PaymentTable({ workspace, payments, onEdit }: { workspace: Workspace; payments: Payment[]; onEdit: (editor: Editor) => void }) {
   if (!payments.length) return <Empty title="No payments yet" detail="Recorded advances, installments, and final payments show up here." icon={Receipt} />;
 
-  return <div className="table-scroll"><table>
+  return <div className="table-scroll" role="region" aria-label="Recorded payments" tabIndex={0}><table>
     <thead><tr><th>Payment</th><th>Received on</th><th>Method</th><th>Amount</th><th><span className="sr-only">Actions</span></th></tr></thead>
     <tbody>{orderedPayments(payments).map(payment => {
       const project = workspace.projects.find(item => item.id === payment.projectId);
@@ -26,7 +26,7 @@ export function PaymentTable({ workspace, payments, onEdit }: { workspace: Works
 export function Balances({ projects, workspace }: { projects: Project[]; workspace: Workspace }) {
   if (!projects.length) return <Empty title="No project balances" detail="Create a project to start tracking earnings." icon={Wallet} />;
 
-  return <div className="table-scroll"><table>
+  return <div className="table-scroll" role="region" aria-label="Project balances" tabIndex={0}><table>
     <thead><tr><th>Project</th><th>Agreed amount</th><th>Received</th><th>Outstanding</th></tr></thead>
     <tbody>{projects.map(project => {
       const balance = projectBalance(project, workspace.payments);

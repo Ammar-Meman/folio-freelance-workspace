@@ -45,6 +45,9 @@
   .board { grid-template-columns: 1fr; }
   .lane { padding: 11px; }
   .task-card { padding-inline: 12px; }
+  .project-table .project-table-wide { display: none; }
+  .project-table .project-table-compact { display: block; }
+  .project-table .table-name { min-width: 0; overflow-wrap: anywhere; }
 }
 
 @media (max-width: 460px) {
@@ -68,6 +71,7 @@
   .panel-heading .text-link { white-space: normal; }
   th:first-child, td:first-child { padding-left: 13px; }
   th:last-child, td:last-child { padding-right: 13px; }
+  .project-table th:nth-child(2), .project-table td:nth-child(2) { padding-inline: 8px 13px; }
   .section-tabs { gap: 2px; }
   .section-tabs button { padding-inline: 7px; }
   .form-actions { flex-wrap: wrap; }

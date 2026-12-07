@@ -1,4 +1,4 @@
-import { CalendarDays, CheckCircle2, Clock3, Flag, FolderKanban, Timer, Wallet, CircleDollarSign } from "lucide-react";
+import { CalendarDays, CheckCircle2, Clock3, Flag, FolderKanban, Wallet, CircleDollarSign } from "lucide-react";
 import { routeTo } from "@/lib/navigation";
 import type { Editor, Workspace } from "@/lib/types";
 import { byDeadline, dayKey, isActive, money, projectBalance, relativeDay, sumPayments } from "@/lib/workspace";
@@ -23,7 +23,7 @@ function Upcoming({ workspace }: { workspace: Workspace }) {
   ].sort(byDeadline).slice(0, 3);
 
   return <section className="panel deadline-panel">
-    <PanelHeading title="Upcoming deadlines" description="What needs your attention next" action={<TextLink href={routeTo("tasks")}>View tasks</TextLink>} />
+    <PanelHeading title="Upcoming deadlines" description="Open tasks and project deadlines" action={<TextLink href={routeTo("tasks")}>View tasks</TextLink>} />
     {deadlines.length ? <ul className="deadline-list">{deadlines.map(item => {
       const date = new Date(item.deadline + "T12:00:00Z");
       return <li key={item.id}>
@@ -55,20 +55,20 @@ export function Overview({ workspace, onEdit }: { workspace: Workspace; onEdit: 
       <div className="welcome-photo" aria-hidden="true" />
       <div className="welcome-content">
         <span className="welcome-date"><CalendarDays size={15} aria-hidden="true" />{date}</span>
-        <h2>Good to see you.</h2>
+        <h2>Your week ahead.</h2>
         <p>{active} active {active === 1 ? "project" : "projects"} <span>·</span> {thisWeek} {thisWeek === 1 ? "task" : "tasks"} due in the next 7 days</p>
         <a className="button welcome-button" href={routeTo("projects")}>View projects</a>
       </div>
     </section>
     <div className="metrics">
       <Metric label="Active projects" value={active} detail="Planning, in progress, or on hold" icon={FolderKanban} tone="purple" />
-      <Metric label="Completed projects" value={completed} detail="Projects marked complete" icon={CheckCircle2} tone="green" />
+      <Metric label="Completed projects" value={completed} detail={"Of " + workspace.projects.length + " total projects"} icon={CheckCircle2} tone="green" />
       <Metric label="Total earnings" value={money(sumPayments(workspace.payments))} detail="Payments received to date" icon={Wallet} tone="blue" />
       <Metric label="Outstanding" value={money(outstanding)} detail={"Across " + unpaid + (unpaid === 1 ? " project" : " projects")} icon={CircleDollarSign} tone="amber" />
     </div>
     <div className="dashboard-grid"><StatusChart projects={workspace.projects} /><Upcoming workspace={workspace} /></div>
     <section className="panel table-panel">
-      <PanelHeading title="Recent projects" description="A quick look at the work on your desk" action={<TextLink href={routeTo("projects")}>View all projects</TextLink>} />
+      <PanelHeading title="Recent projects" action={<TextLink href={routeTo("projects")}>View all projects</TextLink>} />
       <ProjectTable projects={workspace.projects.slice(0, 5)} workspace={workspace} />
     </section>
   </>;

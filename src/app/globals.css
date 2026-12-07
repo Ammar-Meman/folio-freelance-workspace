@@ -137,6 +137,7 @@ td .progress-wrap { max-width: 134px; min-width: 84px; }
 .table-name .icon-tile svg { width: 16px; height: 16px; }
 .table-name strong, .table-name small { display: block; }
 .table-name small { font-size: .8125rem; color: var(--muted); }
+.table-name .project-table-compact { display: none; }
 .table-panel > .panel-heading { padding: 19px 22px 16px; }
 .table-panel + .table-panel { margin-top: 18px; }
 

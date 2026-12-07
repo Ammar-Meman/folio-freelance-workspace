@@ -21,7 +21,7 @@ export function StatusChart({ projects }: { projects: Project[] }) {
   });
 
   return <section className="panel status-panel">
-    <PanelHeading title="Project status" description="A breakdown of your current portfolio" />
+    <PanelHeading title="Project status" description="Includes completed and cancelled projects" />
     <div className="chart-body">
       <div className="donut" style={{ background: stops.length ? "conic-gradient(" + stops.join(",") + ")" : "var(--border)" }} aria-hidden="true">
         <div><strong>{projects.length}</strong><span>{projects.length === 1 ? "Project" : "Projects"}</span></div>
